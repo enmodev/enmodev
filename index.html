@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio profesional de enmodev, desarrollador frontend con proyectos en GitHub y enfoque en UX, interfaces limpias y soluciones útiles." />
+  <meta name="theme-color" content="#07111f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="enmodev | Portafolio" />
+  <meta property="og:description" content="Portafolio profesional de Enzo Morel, desarrollador frontend y full-stack." />
+  <meta property="og:image" content="https://github.com/enmodev.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="enmodev | Portafolio" />
+  <meta name="twitter:description" content="Portafolio profesional de Enzo Morel, desarrollador frontend y full-stack." />
+  <meta name="twitter:image" content="https://github.com/enmodev.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>enmodev | Portafolio</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-2: #101827;
+      --panel: rgba(15, 23, 42, 0.8);
+      --panel-alt: #111c2d;
+      --panel-soft: #172235;
+      --text: #edf6ff;
+      --muted: #a9bfd8;
+      --accent: #67e8f9;
+      --accent-strong: #60a5fa;
+      --accent-2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --border: rgba(148, 163, 184, 0.22);
+      --shadow: rgba(2, 8, 23, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(103, 232, 249, 0.14), transparent 25%),
+        radial-gradient(circle at bottom right, rgba(167, 139, 250, 0.15), transparent 30%),
+        linear-gradient(135deg, var(--bg), var(--bg-2));
+      color: var(--text);
+      padding: 2rem 1rem 4rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .profile {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 26px 70px var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      padding: 3rem 2rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(103, 232, 249, 0.04), transparent 70%);
+    }
+
+    .hero-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    #avatar {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 3px solid rgba(103, 232, 249, 0.85);
+      display: none;
+      box-shadow: 0 16px 35px rgba(96, 165, 250, 0.25);
+      object-fit: cover;
+    }
+
+    .title-block {
+      max-width: 600px;
+    }
+
+    .title-block .role {
+      display: inline-block;
+      margin-bottom: 0.7rem;
+      border: 1px solid rgba(103, 232, 249, 0.4);
+      background: rgba(103, 232, 249, 0.08);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .title-block h1 {
+      font-size: clamp(2.2rem, 3vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .bio {
+      margin-top: 1.4rem;
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1.02rem;
+    }
+
+    .primary-links {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .primary-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 0.8rem 1.3rem;
+      border: 1px solid rgba(103, 232, 249, 0.3);
+      background: rgba(103, 232, 249, 0.08);
+      color: var(--text);
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-links a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(103, 232, 249, 0.12);
+    }
+
+    .primary-links a.secondary {
+      background: rgba(167, 139, 250, 0.08);
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    .stats {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .stat {
+      min-width: 150px;
+      background: rgba(148, 163, 184, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .content {
+      padding: 2rem;
+    }
+
+    .section {
+      padding: 1.25rem 0 0.5rem;
+    }
+
+    .section + .section {
+      margin-top: 1.25rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.42rem;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.11);
+      border: 1px solid rgba(52, 211, 153, 0.26);
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .about-card,
+    .mini-card,
+    .timeline-card,
+    .skill-group,
+    .card {
+      background: linear-gradient(180deg, rgba(23, 34, 53, 0.98), rgba(17, 28, 45, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 25px rgba(15, 23, 42, 0.2);
+    }
+
+    .about-card {
+      padding: 1.5rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .mini-card {
+      padding: 1.25rem 1.3rem;
+    }
+
+    .mini-card h3,
+    .skill-group h3,
+    .timeline-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .mini-list {
+      list-style: none;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .mini-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .mini-list li::before {
+      content: "✓";
+      width: 1.5rem;
+      height: 1.5rem;
+      flex: 0 0 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 50%;
+      color: var(--success);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-group {
+      padding: 1.25rem;
+    }
+
+    .skill-group ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-group li {
+      background: rgba(96, 165, 250, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .timeline-card {
+      padding: 1.25rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .timeline-card .year {
+      display: inline-block;
+      color: var(--warning);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(103, 232, 249, 0.42);
+      box-shadow: 0 16px 28px rgba(15, 23, 42, 0.28);
+    }
+
+    .featured-projects {
+      margin-bottom: 1.25rem;
+    }
+
+    .featured-card {
+      border-color: rgba(103, 232, 249, 0.38);
+      background: linear-gradient(135deg, rgba(20, 52, 72, 0.98), rgba(17, 28, 45, 0.95));
+    }
+
+    .project-label {
+      display: inline-block;
+      margin-bottom: 0.7rem;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin-bottom: 0.7rem;
+      font-size: 1.08rem;
+    }
+
+    .card h3 a {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .card h3 a:hover {
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .lang {
+      display: inline-block;
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.24);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .repo-meta {
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    #loading {
+      color: var(--muted);
+      text-align: center;
+      padding: 1rem 0 0.5rem;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      text-align: center;
+      padding: 1.5rem;
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+
+    .footer {
+      padding: 1.5rem 2rem 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 2rem 1.2rem 1.8rem;
+      }
+
+      .content {
+        padding: 1.25rem;
+      }
+
+      .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .stats {
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      .stat {
+        flex: 1 1 120px;
+      }
+
+      .footer {
+        padding: 1.25rem 1.25rem 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container profile">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="identity">
+          <img id="avatar" alt="Foto de Enzo Morel" />
+          <div class="title-block">
+            <span class="role">SOFTWARE DEVELOPER | JAVASCRIPT &amp; NODE.JS</span>
+            <h1 id="name">Enzo Morel</h1>
+          </div>
+        </div>
+
+        <div class="stats" aria-label="Métricas profesionales">
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Materias aprobadas</span>
+          </div>
+          <div class="stat">
+            <strong>Full-Stack</strong>
+            <span>Enfoque técnico</span>
+          </div>
+          <div class="stat">
+            <strong>Cloud &amp; Web</strong>
+            <span>Especialización</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="bio" class="bio">Técnico Superior en Programación enfocado en el desarrollo de aplicaciones web y automatización de procesos operativos con el stack React y Node.js.</p>
+
+      <div class="primary-links">
+        <a href="https://github.com/enmodev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="secondary" href="https://gitlab.com/enzosvaldomorel" target="_blank" rel="noopener noreferrer">GitLab</a>
+        <a class="secondary" href="mailto:enzosvaldomorel@gmail.com">Contactar</a>
+        <a href="#proyectos">Ver proyectos</a>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="section">
+        <div class="section-header">
+          <h2>Sobre mí</h2>
+          <span class="badge">Perfil</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            Soy Enzo Morel, Técnico Superior en Programación enfocado en el desarrollo de software escalable y la optimización de procesos. Cuento con formación académica integral respaldada en diseño de sistemas, integración de servicios web y gestión de bases de datos.
+            <br /><br />
+            Combino el desarrollo frontend moderno con arquitecturas backend en Node.js y automatización de flujos de trabajo, priorizando siempre la estabilidad operativa, la validación estricta de datos y soluciones que resuelvan cuellos de botella reales.
+          </div>
+
+          <div class="mini-card">
+            <h3>Criterio técnico</h3>
+            <ul class="mini-list">
+              <li>Diseño de Sistemas &amp; Lógica: Modelado estructurado de datos y flujos eficientes para aplicaciones de alta demanda.</li>
+              <li>Integraciones &amp; APIs: Conexión robusta entre servicios frontend, backend y herramientas externas.</li>
+              <li>Automatización Operativa: Implementación de pipelines para eliminar tareas manuales repetitivas.</li>
+              <li>Estándares &amp; Mantenibilidad: Código modular, documentado y listo para evolucionar en equipo.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Habilidades</h2>
+          <span class="badge">Stack</span>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Frontend &amp; UI</h3>
+            <ul>
+              <li>React</li>
+              <li>JavaScript (ES6+)</li>
+              <li>HTML5 / CSS3</li>
+              <li>Diseño UI/UX</li>
+              <li>Tailwind / Bootstrap</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Backend &amp; Arquitectura</h3>
+            <ul>
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>Integraciones Web</li>
+              <li>REST APIs</li>
+              <li>Bases de Datos (SQL)</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Metodologías &amp; Entorno</h3>
+            <ul>
+              <li>Git / GitHub</li>
+              <li>Cloud Practitioner (Nube)</li>
+              <li>Gestión de Proyectos</li>
+              <li>n8n / Automatización</li>
+              <li>Postman</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Trayectoria</h2>
+          <span class="badge">Trayectoria</span>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-card">
+            <span class="year">Formación superior</span>
+            <h3>Formación Técnica Superior en Programación</h3>
+            <p>Plan de estudios oficial aprobado al 100%. Especialización en Diseño de Sistemas de Información, Integraciones Web, Bases de Datos, Gestión Operativa en la Nube y Prácticas Profesionalizantes.</p>
+          </div>
+
+          <div class="timeline-card">
+            <span class="year">Desarrollo aplicado</span>
+            <h3>Desarrollo Full-Stack &amp; Automatización de Procesos</h3>
+            <p>Diseño y despliegue de aplicaciones web funcionales con React y Node.js. Creación de flujos de automatización e integración de APIs para optimizar el procesamiento y la consistencia de datos.</p>
+          </div>
+
+          <div class="timeline-card">
+            <span class="year">Gestión operativa</span>
+            <h3>Gestión Operativa &amp; Rigurosidad de Datos</h3>
+            <p>Experiencia en entornos de trabajo con alta exigencia organizativa y manejo crítico de información. Capacidad demostrada para identificar ineficiencias operativas y traducirlas en requerimientos de software.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="proyectos" class="section">
+        <div class="section-header">
+          <h2>Proyectos destacados</h2>
+          <span class="badge">GitHub</span>
+        </div>
+
+        <div class="grid featured-projects">
+          <article class="card featured-card">
+            <div>
+              <span class="project-label">Proyecto full-stack</span>
+              <h3><a href="https://gitlab.com/proyecto-final-eo/sisos-project" target="_blank" rel="noopener noreferrer">SISOS | Sistema de Control de Obras Sociales</a></h3>
+              <p>Aplicación web para gestionar obras sociales con autenticación JWT, permisos por roles y operaciones CRUD. Integra un frontend en React con un backend en NestJS, PostgreSQL y Prisma ORM.</p>
+            </div>
+            <div class="card-footer">
+              <span class="lang">React + NestJS</span>
+              <span class="repo-meta">GitLab</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="loading">Cargando proyectos desde GitHub...</div>
+        <div id="repos-container" class="grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Abierto a oportunidades, proyectos interesantes y colaboración.</p>
+      <div class="footer-links">
+        <a href="https://github.com/enmodev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://gitlab.com/enzosvaldomorel" target="_blank" rel="noopener noreferrer">GitLab</a>
+        <a href="mailto:enzosvaldomorel@gmail.com">Email</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const USERNAME = 'enmodev';
+    const avatar = document.getElementById('avatar');
+
+    avatar.src = `https://github.com/${USERNAME}.png?size=240`;
+    avatar.style.display = 'block';
+
+    async function loadGitHubData() {
+      const loadingEl = document.getElementById('loading');
+
+      try {
+        const userRes = await fetch(`https://api.github.com/users/${USERNAME}`);
+        if (!userRes.ok) throw new Error('Usuario no encontrado');
+        const userData = await userRes.json();
+
+        avatar.src = userData.avatar_url || avatar.src;
+
+        const reposRes = await fetch(`https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=12`);
+        if (!reposRes.ok) throw new Error('No se pudieron cargar los repositorios');
+        const reposData = await reposRes.json();
+
+        loadingEl.style.display = 'none';
+        const container = document.getElementById('repos-container');
+
+        const myRepos = reposData.filter(repo => !repo.fork);
+
+        if (myRepos.length === 0) {
+          container.innerHTML = '<p class="empty-state">Todavía no hay proyectos públicos para mostrar.</p>';
+          return;
+        }
+
+        myRepos.forEach(repo => {
+          const card = document.createElement('article');
+          card.className = 'card';
+
+          const updated = repo.updated_at ? new Date(repo.updated_at).toLocaleDateString('es-ES', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          }) : 'Reciente';
+
+          card.innerHTML = `
+            <div>
+              <h3><a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${repo.name}</a></h3>
+              <p>${repo.description || 'Proyecto sin descripción disponible en este momento.'}</p>
+            </div>
+            <div class="card-footer">
+              <span class="lang">${repo.language || 'General'}</span>
+              <span class="repo-meta">${updated}</span>
+            </div>
+          `;
+
+          container.appendChild(card);
+        });
+      } catch (err) {
+        loadingEl.textContent = `No se pudieron cargar los proyectos desde GitHub: ${err.message}`;
+      }
+    }
+
+    loadGitHubData();
+  </script>
+</body>
+</html>
