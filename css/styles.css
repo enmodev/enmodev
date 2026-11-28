@@ -356,6 +356,7 @@ img {
 
 .featured-projects {
   margin-bottom: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
 }
 
 .featured-card {
@@ -418,6 +419,70 @@ img {
 .repo-meta {
   color: var(--muted);
   opacity: 0.9;
+}
+
+.repo-link {
+  color: var(--accent);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.repo-link:hover {
+  text-decoration: underline;
+}
+
+.card p.note {
+  font-size: 0.85rem;
+  border-left: 2px solid rgba(52, 211, 153, 0.5);
+  padding-left: 0.75rem;
+}
+
+.card code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85em;
+  background: rgba(148, 163, 184, 0.12);
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.tags li {
+  background: rgba(96, 165, 250, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card,
+  .primary-links a {
+    transition: none;
+  }
+
+  .card:hover,
+  .primary-links a:hover {
+    transform: none;
+  }
 }
 
 .repo-group-label {
