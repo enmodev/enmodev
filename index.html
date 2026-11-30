@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portafolio de Enzo Morel (enmodev), desarrollador full-stack con TypeScript, React, Node.js y PostgreSQL. Sistemas de gestión, punto de venta e inteligencia geográfica para clientes reales." />
+  <meta name="description" content="Portafolio de Enzo Morel (enmodev), desarrollador full-stack de Posadas, Misiones. TypeScript, React, Node.js y PostgreSQL. Disponible para empleo o freelance, preferentemente remoto." />
   <meta name="theme-color" content="#07111f" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="enmodev | Portafolio" />
@@ -25,32 +25,33 @@
         <div class="identity">
           <img id="avatar" alt="Foto de Enzo Morel" width="118" height="118" />
           <div class="title-block">
-            <span class="role">Full-Stack Developer · TypeScript · React · Node · PostgreSQL</span>
+            <span class="role">Full-Stack Developer · TypeScript</span>
             <h1 id="name">Enzo Morel</h1>
           </div>
         </div>
 
         <div class="stats" aria-label="Resumen">
           <div class="stat">
-            <strong>2</strong>
-            <span>Sistemas para clientes reales</span>
+            <strong>4</strong>
+            <span>Proyectos full-stack</span>
           </div>
           <div class="stat">
-            <strong>5</strong>
-            <span>Proyectos full-stack y web</span>
+            <strong>Freelance</strong>
+            <span>Dev en Impulso Tech</span>
           </div>
           <div class="stat">
-            <strong>SaaS</strong>
-            <span>Experiencia en equipo</span>
+            <strong>Remoto</strong>
+            <span>Desde Posadas, Misiones</span>
           </div>
         </div>
       </div>
 
-      <p id="bio" class="bio">Técnico Superior en Programación. Construyo sistemas web de punta a punta, desde la base de datos hasta la interfaz, para negocios que necesitan resolver problemas concretos: ventas y caja, facturación electrónica, gestión de datos sensibles y análisis geográfico.</p>
+      <p id="bio" class="bio">Técnico Superior en Programación (Instituto TECLAB, 2025). Me gusta programar y resolver problemas. Construyo sistemas web de punta a punta, desde la base de datos hasta la interfaz. Busco empleo o proyectos freelance, preferentemente remotos.</p>
 
       <div class="primary-links">
         <a href="#proyectos">Ver proyectos</a>
         <a class="secondary" href="mailto:enzosvaldomorel@gmail.com">Contactar</a>
+        <a class="secondary" href="https://www.linkedin.com/in/enmodev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a class="secondary" href="https://github.com/enmodev" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="secondary" href="https://gitlab.com/enzosvaldomorel" target="_blank" rel="noopener noreferrer">GitLab</a>
       </div>
@@ -63,82 +64,86 @@
           <span class="badge">Trabajo reciente</span>
         </div>
 
-        <div class="grid featured-projects">
-          <article class="card featured-card">
+        <article class="card featured-card showcase">
+          <div class="showcase-text">
             <div>
-              <span class="project-label">Cliente real · Comercio</span>
-              <h3>Sistema de punto de venta para librería</h3>
-              <p>Sistema de gestión completo para una librería: ventas, caja con apertura y cierre, inventario y movimientos de stock, clientes, facturación electrónica ARCA y cobros con Mercado Pago. Funciona como PWA, genera reportes A4 y respaldos en JSON y Excel.</p>
+              <span class="project-label">Negocio familiar · En implementación</span>
+              <h3>Librería San Agustín: sistema de gestión</h3>
+              <p>La librería trabajaba con planillas en papel y varios Excel. Desarrollé por mi cuenta un sistema con ventas, caja con arqueo y reportes de cierre, inventario y clientes, además de módulos de Mercado Pago y de facturación electrónica ARCA. Funciona como PWA.</p>
+              <p class="note">Estado: el negocio ya tiene acceso y está cargando su inventario. La facturación electrónica se activará después de las pruebas.</p>
               <ul class="tags" aria-label="Tecnologías">
                 <li>TypeScript</li><li>React</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>JWT</li><li>PWA</li><li>Railway</li>
               </ul>
             </div>
             <div class="card-footer">
-              <span class="lang">Full-stack · 2026</span>
+              <span class="lang">Individual · 2026</span>
+              <span class="repo-meta">Código privado</span>
+            </div>
+          </div>
+
+          <div class="showcase-media">
+            <a class="shot-main" href="img/libreria-mostrador.png" target="_blank" rel="noopener">
+              <img src="img/libreria-mostrador.png" alt="Mostrador del punto de venta con productos en el carrito y total a pagar" width="1919" height="941" loading="lazy" />
+            </a>
+            <a href="img/libreria-catalogo.png" target="_blank" rel="noopener">
+              <img src="img/libreria-catalogo.png" alt="Catálogo de productos con categorías, IVA y precios" width="1130" height="749" loading="lazy" />
+            </a>
+            <a href="img/libreria-caja.png" target="_blank" rel="noopener">
+              <img src="img/libreria-caja.png" alt="Control de caja del turno: efectivo esperado, ventas por categoría y por medio de pago" width="1076" height="900" loading="lazy" />
+            </a>
+            <a href="img/libreria-reporte.png" target="_blank" rel="noopener">
+              <img src="img/libreria-reporte.png" alt="Reporte A4 de cierre de turno con distribución de ventas por categoría y arqueo de caja" width="789" height="940" loading="lazy" />
+            </a>
+          </div>
+        </article>
+
+        <div class="grid">
+          <article class="card featured-card">
+            <div>
+              <span class="project-label">Freelance · En curso</span>
+              <h3>GastroOps · Impulso Tech</h3>
+              <p>Soy desarrollador freelance en el equipo de GastroOps, una plataforma SaaS multi-tenant para restaurantes con carta QR, mozos, cocina, caja y Mercado Pago. Resuelvo lo que haga falta, en frontend o backend, bugs o funciones nuevas, y lo entrego con ramas y merge requests en GitLab CI.</p>
+              <ul class="tags" aria-label="Tecnologías">
+                <li>Next.js</li><li>React</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Docker</li><li>GitLab CI</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span class="lang">Oct. 2026 – hoy</span>
               <span class="repo-meta">Código privado</span>
             </div>
           </article>
 
-          <article class="card featured-card">
+          <article class="card">
             <div>
-              <span class="project-label">Cliente real · Salud</span>
+              <a class="card-cover" href="img/locus-mapa.webp" target="_blank" rel="noopener">
+                <img src="img/locus-mapa.webp" alt="Mapa de calor de Locus Lab con zonas de demanda y sedes de extracción sobre Posadas (datos ficticios)" width="1649" height="852" loading="lazy" />
+              </a>
+              <span class="project-label">Propuesta · En evaluación</span>
               <h3>Locus Lab: inteligencia geográfica</h3>
-              <p>Plataforma para un laboratorio de análisis clínicos. Importa planillas mensuales de pacientes, geocodifica domicilios en 78 municipios y muestra mapas de calor y anillos de cobertura. Incluye un simulador y un comparador para evaluar dónde abrir sedes de extracción.</p>
-              <p class="note">Seguridad: DNIs hasheados con HMAC, row-level security en PostgreSQL, variables de entorno validadas con zod y una API con helmet y rate limiting.</p>
+              <p>Herramienta para un laboratorio de análisis clínicos. Geocodifica los domicilios de los pacientes en 78 municipios y los muestra en mapas de calor, para decidir dónde abrir sedes con datos reales. Surgió de una conversación con el dueño: la desarrollé por mi cuenta, la presenté en dos demos y hoy la están evaluando.</p>
+              <p class="note">Datos de salud protegidos: DNIs hasheados con HMAC y row-level security en PostgreSQL.</p>
               <ul class="tags" aria-label="Tecnologías">
                 <li>React</li><li>Leaflet</li><li>Tailwind</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Docker</li>
               </ul>
             </div>
             <div class="card-footer">
-              <span class="lang">Full-stack · 2026</span>
-              <span class="repo-meta">Código privado</span>
-            </div>
-          </article>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <div>
-              <span class="project-label">Colaboración en equipo</span>
-              <h3>GNG Gastronomía (SaaS)</h3>
-              <p>Plataforma multi-tenant para restaurantes: carta digital con QR, pedidos en mesa, panel de mozos, cocina, caja y Mercado Pago. Trabajé con ramas y merge requests sobre GitLab CI. Corregí errores del panel de mozos, como bloquear el cierre de una mesa con saldo impago.</p>
-              <ul class="tags" aria-label="Tecnologías">
-                <li>Next.js</li><li>React</li><li>TypeScript</li><li>Prisma</li><li>Docker</li><li>GitLab CI</li>
-              </ul>
-            </div>
-            <div class="card-footer">
-              <span class="lang">Equipo · 2026</span>
+              <span class="lang">Individual · 2026</span>
               <span class="repo-meta">Código privado</span>
             </div>
           </article>
 
           <article class="card">
             <div>
-              <span class="project-label">Proyecto final</span>
+              <span class="project-label">Proyecto final · Individual</span>
               <h3><a href="https://gitlab.com/proyecto-final-eo/sisos-project" target="_blank" rel="noopener noreferrer">SISOS: control de obras sociales</a></h3>
-              <p>Aplicación web con autenticación JWT, permisos por rol, operaciones CRUD y generación de PDF. Tiene un backend en NestJS y un frontend en React con Zustand.</p>
+              <p>Proyecto final de la carrera, desarrollado de forma individual. Es una aplicación web con autenticación JWT, permisos por rol, operaciones CRUD y generación de PDF, con un backend en NestJS y un frontend en React con Zustand.</p>
               <ul class="tags" aria-label="Tecnologías">
                 <li>NestJS</li><li>React</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Jest</li>
               </ul>
             </div>
             <div class="card-footer">
-              <span class="lang">Full-stack · 2025</span>
+              <span class="lang">Individual · 2025</span>
               <a class="repo-meta repo-link" href="https://gitlab.com/proyecto-final-eo/sisos-project" target="_blank" rel="noopener noreferrer">Ver en GitLab →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <span class="project-label">Frontend</span>
-              <h3><a href="https://github.com/enmodev/CRYTOS" target="_blank" rel="noopener noreferrer">Crypto Pulse</a></h3>
-              <p>Cotizador de criptomonedas con evolución de 7 días, favoritos, historial y dólar oficial de referencia. Combina tres APIs en paralelo con <code>Promise.allSettled</code>, así que si una falla la cotización se sigue mostrando.</p>
-              <ul class="tags" aria-label="Tecnologías">
-                <li>JavaScript</li><li>Chart.js</li><li>APIs REST</li>
-              </ul>
-            </div>
-            <div class="card-footer">
-              <span class="lang">Frontend · 2026</span>
-              <a class="repo-meta repo-link" href="https://github.com/enmodev/CRYTOS" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
             </div>
           </article>
         </div>
@@ -199,21 +204,21 @@
 
         <div class="timeline">
           <div class="timeline-card">
-            <span class="year">2026 · Clientes</span>
-            <h3>Sistemas a medida para negocios</h3>
-            <p>Diseño, desarrollo y despliegue de un sistema de punto de venta con facturación electrónica y de una plataforma de análisis geográfico con datos de salud protegidos.</p>
+            <span class="year">Oct. 2026 – hoy · Freelance</span>
+            <h3>Desarrollador en Impulso Tech</h3>
+            <p>Desarrollo en el equipo de GastroOps, un SaaS para restaurantes hecho con Next.js y TypeScript, con ramas, merge requests e integración continua en GitLab.</p>
           </div>
 
           <div class="timeline-card">
-            <span class="year">2026 · Equipo</span>
-            <h3>Desarrollo en SaaS gastronómico</h3>
-            <p>Colaboración en una plataforma multi-tenant con Next.js y TypeScript, con flujo de ramas, merge requests e integración continua en GitLab.</p>
+            <span class="year">2026 · Proyectos propios</span>
+            <h3>Sistemas para necesidades reales</h3>
+            <p>Un sistema de gestión para la librería familiar, hoy en implementación, y Locus Lab, una herramienta de análisis geográfico presentada a un laboratorio que la está evaluando.</p>
           </div>
 
           <div class="timeline-card">
-            <span class="year">2025 · Formación</span>
+            <span class="year">Dic. 2025 · Instituto TECLAB</span>
             <h3>Técnico Superior en Programación</h3>
-            <p>Plan de estudios aprobado al 100%. Proyecto final: SISOS, un sistema full-stack con NestJS, React y PostgreSQL.</p>
+            <p>Plan de estudios aprobado al 100%. Proyecto final individual: SISOS, un sistema full-stack con NestJS, React y PostgreSQL.</p>
           </div>
         </div>
       </section>
@@ -226,9 +231,9 @@
 
         <div class="about-grid">
           <div class="about-card">
-            Me gusta entender el problema del negocio antes de escribir código. En la librería eso significó ordenar la caja y la facturación. En el laboratorio, transformar planillas sueltas en mapas que ayudan a decidir dónde abrir una sede.
+            Mis proyectos nacen de problemas que veo de cerca. La librería de mi familia manejaba todo en papel y en Excel. En un laboratorio surgió la idea de usar los datos de sus pacientes para decidir dónde crecer. En los dos casos, primero entendí cómo trabajaban y después escribí el código.
             <br /><br />
-            Trabajo de punta a punta: modelo la base de datos, construyo la API, armo la interfaz y me ocupo del despliegue.
+            Trabajo de punta a punta: modelo la base de datos, construyo la API, armo la interfaz y la dejo funcionando en el servidor.
           </div>
 
           <div class="mini-card">
@@ -245,9 +250,10 @@
     </main>
 
     <footer class="footer">
-      <p>Abierto a oportunidades, proyectos y colaboración. Demos de los proyectos privados a pedido.</p>
+      <p>Disponible para empleo o freelance, preferentemente remoto. Demos de los proyectos privados a pedido.</p>
       <div class="footer-links">
         <a href="mailto:enzosvaldomorel@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/enmodev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/enmodev" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://gitlab.com/enzosvaldomorel" target="_blank" rel="noopener noreferrer">GitLab</a>
       </div>
